@@ -2,17 +2,21 @@ const express = require('express')
 const userRouter = require('./routes/userRoutes.js')
 const dotenv = require('dotenv')
 const connectToDB = require('./config/db.js')
+const cookie_parser = require('cookie-parser')
+const indexRouter = require('./routes/indexRouter.js')
 
 dotenv.config()
 connectToDB()
 
 const app = express()
 
-app.use(express.json())
-app.use(express.urlencoded({extended : true}))
-
 app.set('view engine', 'ejs')
 
+app.use(express.json())
+app.use(cookie_parser())
+app.use(express.urlencoded({extended : true}))
+
+app.use('/', indexRouter)
 app.use('/user', userRouter)
 
 
